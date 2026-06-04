@@ -55,7 +55,11 @@ try {
     `prettier "${TEMP_PATH}/*.js" --single-quote --print-width=100 --write & ` +
     `eslint "${TEMP_PATH}/*.js" --quiet --fix --rule "no-undef: 0, no-unused-vars: 0, no-multiple-empty-lines: 0" -o eslint_errors.log -f table`;
 
-  cp.exec(cmd, {}, () => {
+  cp.exec(cmd, {}, (err) => {
+    if (err) {
+      console.error(`${red('ERROR!')} Linting command failed: ${err}`);
+      process.exit(1);
+    }
     // Loop through each snippet now that semistandard and prettier did their job
     for (const snippet of snippets) {
       // an array to store each linted code block (definition + example)
@@ -63,7 +67,7 @@ try {
 
       for (const tempName of snippet.tempNames) {
         lintedCode.push(fs.readFileSync(`${TEMP_PATH}/${tempName}.js`, 'utf8'));
-        fs.unlink(`${TEMP_PATH}/${tempName}.js`);
+        fs.unlinkSync(`${TEMP_PATH}/${tempName}.js`);
       }
 
       // We replace each ```js ``` code block with the newly linted code
@@ -78,6 +82,6 @@ try {
     console.timeEnd('Linter');
   });
 } catch (err) {
-  console.log(`${red('ERROR!')} During linting: ${err}`);
+  console.error(`${red('ERROR!')} During linting: ${err}`);
   process.exit(1);
 }
