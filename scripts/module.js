@@ -10,6 +10,7 @@ const { rollup } = require('rollup');
 const babel = require('rollup-plugin-babel');
 const minify = require('rollup-plugin-babel-minify');
 const config = require('../config');
+const { snippetsToArray } = require('../shared/utils');
 
 const MODULE_NAME = `./${config.moduleName}`;
 const SNIPPETS_PATH = `./${config.snippetPath}`;
@@ -72,15 +73,9 @@ async function build() {
 
     // Synchronously read all snippets from snippets folder and sort them as necessary (case-insensitive)
     snippets = util.readSnippets(SNIPPETS_PATH);
-    snippetsArray = Object.keys(snippets).reduce((acc, key) => {
-      acc.push(snippets[key]);
-      return acc;
-    }, []);
+    snippetsArray = snippetsToArray(snippets);
     archivedSnippets = util.readSnippets(SNIPPETS_ARCHIVE_PATH);
-    archivedSnippetsArray = Object.keys(archivedSnippets).reduce((acc, key) => {
-      acc.push(archivedSnippets[key]);
-      return acc;
-    }, []);
+    archivedSnippetsArray = snippetsToArray(archivedSnippets);
 
     [...snippetsArray, ...archivedSnippetsArray].forEach(snippet => {
       let code = `${snippet.attributes.codeBlocks.es6}\n`;

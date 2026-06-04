@@ -10,10 +10,8 @@ const cp = require('child_process');
 const path = require('path');
 const { green, red } = require('kleur');
 const util = require('./util');
-if (util.isTravisCI() && /^Travis build: \d+/g.test(process.env['TRAVIS_COMMIT_MESSAGE'])) {
-  console.log(`${green('NOBUILD')} Linting terminated, parent commit is a Travis build!`);
-  process.exit(0);
-}
+const { exitIfTravisParentBuild } = require('../shared/utils');
+exitIfTravisParentBuild('NOBUILD', 'Linting terminated, parent commit is a Travis build!');
 const SNIPPETS_PATH = './snippets';
 const TEMP_PATH = './temp';
 

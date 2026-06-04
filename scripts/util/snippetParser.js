@@ -5,6 +5,7 @@ const fs = require('fs-extra'),
   frontmatter = require('front-matter'),
   babel = require('@babel/core');
 const config = require('../../config');
+const { extractRawCodeBlocks } = require('../../shared/utils');
 
 // Reade all files in a directory
 const getFilesInDir = (directoryPath, withPath, exclude = null) => {
@@ -43,21 +44,7 @@ const hashData = val =>
     .digest('hex');
 // Gets the code blocks for a snippet file.
 const getCodeBlocks = str => {
-  const regex = /```[.\S\s]*?```/g;
-  let results = [];
-  let m = null;
-  while ((m = regex.exec(str)) !== null) {
-    if (m.index === regex.lastIndex) regex.lastIndex += 1;
-
-    m.forEach((match, groupIndex) => {
-      results.push(match);
-    });
-  }
-  const replacer = new RegExp(
-    `\`\`\`${config.language}([\\s\\S]*?)\`\`\``,
-    'g',
-  );
-  results = results.map(v => v.replace(replacer, '$1').trim());
+  const results = extractRawCodeBlocks(str);
   return {
     es6: results[0],
     es5: babel.transformSync(results[0], { presets: ['@babel/preset-env'] }).code.replace('"use strict";\n\n', ''),

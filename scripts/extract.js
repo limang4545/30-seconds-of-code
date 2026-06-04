@@ -8,6 +8,7 @@ const path = require('path');
 const { green } = require('kleur');
 const util = require('./util');
 const config = require('../config');
+const { snippetsToArray, exitIfTravisParentBuild, createListingData } = require('../shared/utils');
 
 // Paths
 const SNIPPETS_PATH = `./${config.snippetPath}`;
@@ -16,17 +17,7 @@ const GLOSSARY_PATH = `./${config.glossaryPath}`;
 const OUTPUT_PATH = `./${config.snippetDataPath}`;
 
 // Terminate if parent commit is a Travis build
-if (
-  util.isTravisCI() &&
-  /^Travis build: \d+/g.test(process.env['TRAVIS_COMMIT_MESSAGE'])
-) {
-  console.log(
-    `${green(
-      'NOEXTRACT',
-    )} Snippet extraction terminated, parent commit is a Travis build!`,
-  );
-  process.exit(0);
-}
+exitIfTravisParentBuild('NOEXTRACT', 'Snippet extraction terminated, parent commit is a Travis build!');
 
 // Setup everything
 let snippets = {},
@@ -39,22 +30,13 @@ console.time('Extractor');
 
 // Synchronously read all snippets from snippets, snippets_archive and glossary folders and sort them as necessary (case-insensitive)
 snippets = util.readSnippets(SNIPPETS_PATH);
-snippetsArray = Object.keys(snippets).reduce((acc, key) => {
-  acc.push(snippets[key]);
-  return acc;
-}, []);
+snippetsArray = snippetsToArray(snippets);
 
 archivedSnippets = util.readSnippets(SNIPPETS_ARCHIVE_PATH);
-archivedSnippetsArray = Object.keys(archivedSnippets).reduce((acc, key) => {
-  acc.push(archivedSnippets[key]);
-  return acc;
-}, []);
+archivedSnippetsArray = snippetsToArray(archivedSnippets);
 
 glossarySnippets = util.readSnippets(GLOSSARY_PATH);
-glossarySnippetsArray = Object.keys(glossarySnippets).reduce((acc, key) => {
-  acc.push(glossarySnippets[key]);
-  return acc;
-}, []);
+glossarySnippetsArray = snippetsToArray(glossarySnippets);
 
 const completeData = {
   data: [...snippetsArray],
@@ -64,25 +46,7 @@ const completeData = {
     scope: SNIPPETS_PATH,
   },
 };
-const listingData = {
-  data: completeData.data.map(v => ({
-    id: v.id,
-    type: 'snippetListing',
-    title: v.title,
-    attributes: {
-      text: v.attributes.text,
-      tags: v.attributes.tags,
-    },
-    meta: {
-      hash: v.meta.hash,
-    },
-  })),
-  meta: {
-    specification: 'http://jsonapi.org/format/',
-    type: 'snippetListingArray',
-    scope: SNIPPETS_PATH,
-  },
-};
+const listingData = createListingData(completeData.data, 'snippetListing', 'snippetListingArray', SNIPPETS_PATH);
 
 const archiveCompleteData = {
   data: [...archivedSnippetsArray],
@@ -92,45 +56,9 @@ const archiveCompleteData = {
     scope: SNIPPETS_ARCHIVE_PATH,
   }
 };
-const archiveListingData = {
-  data: archiveCompleteData.data.map(v => ({
-    id: v.id,
-    type: 'snippetListing',
-    title: v.title,
-    attributes: {
-      text: v.attributes.text,
-      tags: v.attributes.tags,
-    },
-    meta: {
-      hash: v.meta.hash,
-    },
-  })),
-  meta: {
-    specification: 'http://jsonapi.org/format/',
-    type: 'snippetListingArray',
-    scope: SNIPPETS_ARCHIVE_PATH,
-  },
-};
+const archiveListingData = createListingData(archiveCompleteData.data, 'snippetListing', 'snippetListingArray', SNIPPETS_ARCHIVE_PATH);
 
-const glossaryData = {
-  data: glossarySnippetsArray.map(v => ({
-    id: v.id,
-    type: 'glossaryTerm',
-    title: v.title,
-    attributes: {
-      text: v.attributes.text,
-      tags: v.attributes.tags,
-    },
-    meta: {
-      hash: v.meta.hash,
-    },
-  })),
-  meta: {
-    specification: 'http://jsonapi.org/format/',
-    type: 'glossaryTermArray',
-    scope: GLOSSARY_PATH,
-  },
-};
+const glossaryData = createListingData(glossarySnippetsArray, 'glossaryTerm', 'glossaryTermArray', GLOSSARY_PATH);
 
 // Write files
 fs.writeFileSync(

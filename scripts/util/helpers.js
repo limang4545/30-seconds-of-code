@@ -1,3 +1,4 @@
+const { capitalize, optimizeNodes } = require('../../shared/utils');
 const config = require('../../config');
 
 const getMarkDownAnchor = paragraphTitle =>
@@ -9,21 +10,6 @@ const getMarkDownAnchor = paragraphTitle =>
     .replace(/\-+$/, '');
 // Creates an object from pairs
 const objectFromPairs = arr => arr.reduce((a, v) => ((a[v[0]] = v[1]), a), {});
-// Optimizes nodes in an HTML document
-const optimizeNodes = (data, regexp, replacer) => {
-  let count = 0;
-  let output = data;
-  do {
-    output = output.replace(regexp, replacer);
-    count = 0;
-    while (regexp.exec(output) !== null) ++count;
-  } while (count > 0);
-  return output;
-};
-// Capitalizes the first letter of a string
-const capitalize = (str, lowerRest = false) =>
-  str.slice(0, 1).toUpperCase() +
-  (lowerRest ? str.slice(1).toLowerCase() : str.slice(1));
 const prepTaggedData = tagDbData =>
   [...new Set(Object.entries(tagDbData).map(t => t[1][0]))]
     .filter(v => v)
