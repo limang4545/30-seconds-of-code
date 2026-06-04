@@ -4,6 +4,11 @@ import config from '../../../config';
 import { Link } from 'gatsby';
 
 import { getTextualContent, getCodeBlocks, optimizeAllNodes } from '../util';
+
+// Security note: dangerouslySetInnerHTML usage below is fed from Gatsby's
+// build-time markdown pipeline (trusted content). If this data source ever
+// changes to accept user-generated content at runtime, add a sanitization
+// library (e.g. DOMPurify) before rendering.
 // import ClipboardIcon from './SVGs/ClipboardIcon';
 // import ShareIcon from './SVGs/ShareIcon';
 import CollapseOpenIcon from './SVGs/CollapseOpenIcon';

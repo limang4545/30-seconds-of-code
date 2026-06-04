@@ -5,6 +5,8 @@ tags: utility,url,browser,intermediate
 
 Makes a `POST` request to the passed URL.
 
+**⚠️ WARNING:** Always use HTTPS URLs to prevent man-in-the-middle attacks. Never pass unsanitized user input as the URL without validation. Ensure sensitive data in the request body is transmitted over a secure connection.
+
 Use [`XMLHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) web api to make a `post` request to the given `url`.
 Set the value of an `HTTP` request header with `setRequestHeader` method.
 Handle the `onload` event, by calling the given `callback` the `responseText`.
