@@ -29,3 +29,21 @@ test('Dig target with array', () => {
 test('Unknown target return undefined', () => {
   expect(dig(data, 'level4')).toEqual(undefined);
 });
+
+test('Dig returns first match when found in reduce', () => {
+  const nested = {
+    a: { x: 1 },
+    b: { target: 'found' },
+    c: { target: 'also here' }
+  };
+  expect(dig(nested, 'target')).toEqual('found');
+});
+
+test('Dig skips non-object values during recursion', () => {
+  const mixed = {
+    a: 'string',
+    b: 42,
+    c: { deep: 'value' }
+  };
+  expect(dig(mixed, 'deep')).toEqual('value');
+});

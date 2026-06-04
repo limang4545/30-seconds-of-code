@@ -33,3 +33,16 @@ test('undefined should not be equal to anything', () => {
 test('{a: ""} should not be equal to {a: "", b: ""}', () => {
   expect(equals({a: ''}, {a: '', b: ''})).toBeFalsy();
 });
+test('Two Date objects with the same time are equal', () => {
+  const d = new Date(2020, 0, 1);
+  expect(equals(d, new Date(2020, 0, 1))).toBeTruthy();
+});
+test('Primitives are compared with ===', () => {
+  expect(equals(1, 1)).toBeTruthy();
+  expect(equals('a', 'a')).toBeTruthy();
+  expect(equals(1, 2)).toBeFalsy();
+});
+test('Nested objects are compared recursively', () => {
+  expect(equals({ a: { b: 1 }}, { a: { b: 1 }})).toBeTruthy();
+  expect(equals({ a: { b: 1 }}, { a: { b: 2 }})).toBeFalsy();
+});
