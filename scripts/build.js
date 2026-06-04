@@ -10,6 +10,7 @@ const util = require('./util');
 const markdown = require('markdown-builder');
 const { headers, misc, lists } = markdown;
 const config = require('../config');
+const { snippetsToArray, exitIfTravisParentBuild } = require('../shared/utils');
 
 // Paths
 const SNIPPETS_PATH = `./${config.snippetPath}`;
@@ -18,17 +19,7 @@ const GLOSSARY_PATH = `./${config.glossaryPath}`;
 const STATIC_PARTS_PATH = `./${config.staticPartsPath}`;
 
 // Terminate if parent commit is a Travis build
-if (
-  util.isTravisCI() &&
-  /^Travis build: \d+/g.test(process.env['TRAVIS_COMMIT_MESSAGE'])
-) {
-  console.log(
-    `${green(
-      'NOBUILD',
-    )} README build terminated, parent commit is a Travis build!`,
-  );
-  process.exit(0);
-}
+exitIfTravisParentBuild('NOBUILD', 'README build terminated, parent commit is a Travis build!');
 
 // Setup everything
 let snippets = {},
@@ -56,10 +47,7 @@ console.time('Builder');
 
 // Synchronously read all snippets from snippets folder and sort them as necessary (case-insensitive)
 snippets = util.readSnippets(SNIPPETS_PATH);
-snippetsArray = Object.keys(snippets).reduce((acc, key) => {
-  acc.push(snippets[key]);
-  return acc;
-}, []);
+snippetsArray = snippetsToArray(snippets);
 
 // Load static parts for the README file
 try {
@@ -152,10 +140,7 @@ try {
 // Snippets archive README file
 output = '';
 archivedSnippets = util.readSnippets(SNIPPETS_ARCHIVE_PATH);
-archivedSnippetsArray = Object.keys(archivedSnippets).reduce((acc, key) => {
-  acc.push(archivedSnippets[key]);
-  return acc;
-}, []);
+archivedSnippetsArray = snippetsToArray(archivedSnippets);
 
 // Load static parts for the README file
 try {
@@ -205,10 +190,7 @@ try {
 // Glossary README file
 output = '';
 glossarySnippets = util.readSnippets(GLOSSARY_PATH);
-glossarySnippetsArray = Object.keys(glossarySnippets).reduce((acc, key) => {
-  acc.push(glossarySnippets[key]);
-  return acc;
-}, []);
+glossarySnippetsArray = snippetsToArray(glossarySnippets);
 
 // Load static parts for the README file
 try {

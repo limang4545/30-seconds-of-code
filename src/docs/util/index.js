@@ -1,9 +1,5 @@
+const { capitalize, optimizeNodes, extractRawCodeBlocks } = require('../../../shared/utils');
 const config = require('../../../config');
-
-// Capitalizes the first letter of a string
-const capitalize = (str, lowerRest = false) =>
-  str.slice(0, 1).toUpperCase() +
-  (lowerRest ? str.slice(1).toLowerCase() : str.slice(1));
 
 // Get the textual content in a gatsby page
 const getTextualContent = (str, noExplain = false) => {
@@ -36,17 +32,6 @@ const getCodeBlocks = str => {
   };
 };
 
-// Optimizes nodes in an HTML string
-const optimizeNodes = (data, regexp, replacer) => {
-  let count = 0;
-  let output = data;
-  do {
-    output = output.replace(regexp, replacer);
-    count = 0;
-    while (regexp.exec(output) !== null) ++count;
-  } while (count > 0);
-  return output;
-};
 const optimizeAllNodes = html => {
   let output = html;
   // Optimize punctuation nodes
@@ -72,23 +57,9 @@ const optimizeAllNodes = html => {
   return output;
 };
 
-// Gets the code blocks for a snippet file.
+// Gets the code blocks for a snippet file (raw markdown).
 const getRawCodeBlocks = str => {
-  const regex = /```[.\S\s]*?```/g;
-  let results = [];
-  let m = null;
-  while ((m = regex.exec(str)) !== null) {
-    if (m.index === regex.lastIndex) regex.lastIndex += 1;
-    // eslint-disable-next-line
-    m.forEach((match, groupIndex) => {
-      results.push(match);
-    });
-  }
-  const replacer = new RegExp(
-    `\`\`\`${config.language}([\\s\\S]*?)\`\`\``,
-    'g',
-  );
-  results = results.map(v => v.replace(replacer, '$1').trim());
+  const results = extractRawCodeBlocks(str);
   return {
     code: results[0],
     example: results[1],
