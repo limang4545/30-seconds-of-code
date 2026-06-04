@@ -31,7 +31,7 @@ const getFilesInDir = (directoryPath, withPath, exclude = null) => {
     }
     return directoryFilenames.filter(v => v !== 'README.md');
   } catch (err) {
-    console.log(`${red('ERROR!')} During snippet loading: ${err}`);
+    console.error(`${red('ERROR!')} During snippet loading: ${err}`);
     process.exit(1);
   }
 };
@@ -106,7 +106,7 @@ const readSnippets = snippetsPath => {
       };
     }
   } catch (err) {
-    console.log(`${red('ERROR!')} During snippet loading: ${err}`);
+    console.error(`${red('ERROR!')} During snippet loading: ${err}`);
     process.exit(1);
   }
   return snippets;

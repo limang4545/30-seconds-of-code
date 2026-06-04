@@ -118,7 +118,7 @@ async function build() {
 
     // Check Travis builds - Will skip builds on Travis if not CRON/API
     if (util.isTravisCI() && util.isNotTravisCronOrAPI()) {
-      fs.unlink(ROLLUP_INPUT_FILE);
+      fs.unlinkSync(ROLLUP_INPUT_FILE);
       console.log(
         `${green(
           'NOBUILD'
@@ -131,12 +131,12 @@ async function build() {
     await doRollup();
 
     // Clean up the temporary input file Rollup used for building the module
-    fs.unlink(ROLLUP_INPUT_FILE);
+    fs.unlinkSync(ROLLUP_INPUT_FILE);
 
     console.log(`${green('SUCCESS!')} Snippet module built!`);
     console.timeEnd('Packager');
   } catch (err) {
-    console.log(`${red('ERROR!')} During module creation: ${err}`);
+    console.error(`${red('ERROR!')} During module creation: ${err}`);
     process.exit(1);
   }
 }

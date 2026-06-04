@@ -45,7 +45,7 @@ try {
   }
   console.log(`${green('SUCCESS!')} All tests ran successfully!`);
 } catch (err) {
-  console.log(`${red('ERROR!')} During test runs: ${err}`);
+  console.error(`${red('ERROR!')} During test runs: ${err}`);
   process.exit(1);
 }
 console.timeEnd('Tester');

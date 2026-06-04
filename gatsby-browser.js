@@ -13,7 +13,9 @@ const onPreRouteUpdate = ({ location, prevLocation }) => {
     let scrollTop = document.querySelector('.content').scrollTop;
     locationScrollTops[prevLocation.pathname] = scrollTop;
   }
-  catch (e) { }
+  catch (e) {
+    console.warn('onPreRouteUpdate: failed to save scroll position:', e);
+  }
 };
 
 const onRouteUpdate = ({ location, prevLocation }) => {
@@ -22,7 +24,9 @@ const onRouteUpdate = ({ location, prevLocation }) => {
       document.querySelector('.content').scrollTop = locationScrollTops[location.pathname];
     }
   }
-  catch (e) { }
+  catch (e) {
+    console.warn('onRouteUpdate: failed to restore scroll position:', e);
+  }
 }
 
 export { default as wrapRootElement } from './src/docs/state/ReduxWrapper';

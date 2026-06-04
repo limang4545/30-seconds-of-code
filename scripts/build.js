@@ -72,7 +72,7 @@ try {
     'utf8',
   );
 } catch (err) {
-  console.log(`${red('ERROR!')} During static part loading: ${err}`);
+  console.error(`${red('ERROR!')} During static part loading: ${err}`);
   process.exit(1);
 }
 
@@ -145,7 +145,7 @@ try {
   // Write to the README file
   fs.writeFileSync('README.md', output);
 } catch (err) {
-  console.log(`${red('ERROR!')} During README generation: ${err}`);
+  console.error(`${red('ERROR!')} During README generation: ${err}`);
   process.exit(1);
 }
 
@@ -164,7 +164,7 @@ try {
     'utf8',
   );
 } catch (err) {
-  console.log(`${red('ERROR!')} During static part loading: ${err}`);
+  console.error(`${red('ERROR!')} During static part loading: ${err}`);
   process.exit(1);
 }
 
@@ -198,7 +198,7 @@ try {
   // Write to the README file
   fs.writeFileSync(path.join(SNIPPETS_ARCHIVE_PATH, 'README.md'), output);
 } catch (err) {
-  console.log(`${red('ERROR!')} During README generation: ${err}`);
+  console.error(`${red('ERROR!')} During README generation: ${err}`);
   process.exit(1);
 }
 
@@ -217,7 +217,7 @@ try {
     'utf8',
   );
 } catch (err) {
-  console.log(`${red('ERROR!')} During static part loading: ${err}`);
+  console.error(`${red('ERROR!')} During static part loading: ${err}`);
   process.exit(1);
 }
 
@@ -244,7 +244,7 @@ try {
   // Write to the README file
   fs.writeFileSync(path.join(GLOSSARY_PATH, 'README.md'), output);
 } catch (err) {
-  console.log(`${red('ERROR!')} During README generation: ${err}`);
+  console.error(`${red('ERROR!')} During README generation: ${err}`);
   process.exit(1);
 }
 

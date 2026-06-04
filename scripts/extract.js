@@ -5,7 +5,7 @@
 // Load modules
 const fs = require('fs-extra');
 const path = require('path');
-const { green } = require('kleur');
+const { green, red } = require('kleur');
 const util = require('./util');
 const config = require('../config');
 
@@ -133,28 +133,33 @@ const glossaryData = {
 };
 
 // Write files
-fs.writeFileSync(
-  path.join(OUTPUT_PATH, 'snippets.json'),
-  JSON.stringify(completeData, null, 2),
-);
-fs.writeFileSync(
-  path.join(OUTPUT_PATH, 'snippetList.json'),
-  JSON.stringify(listingData, null, 2),
-);
+try {
+  fs.writeFileSync(
+    path.join(OUTPUT_PATH, 'snippets.json'),
+    JSON.stringify(completeData, null, 2),
+  );
+  fs.writeFileSync(
+    path.join(OUTPUT_PATH, 'snippetList.json'),
+    JSON.stringify(listingData, null, 2),
+  );
 
-fs.writeFileSync(
-  path.join(OUTPUT_PATH, 'archivedSnippets.json'),
-  JSON.stringify(archiveCompleteData, null, 2),
-);
-fs.writeFileSync(
-  path.join(OUTPUT_PATH, 'archivedSnippetList.json'),
-  JSON.stringify(archiveListingData, null, 2),
-);
+  fs.writeFileSync(
+    path.join(OUTPUT_PATH, 'archivedSnippets.json'),
+    JSON.stringify(archiveCompleteData, null, 2),
+  );
+  fs.writeFileSync(
+    path.join(OUTPUT_PATH, 'archivedSnippetList.json'),
+    JSON.stringify(archiveListingData, null, 2),
+  );
 
-fs.writeFileSync(
-  path.join(OUTPUT_PATH, 'glossaryTerms.json'),
-  JSON.stringify(glossaryData, null, 2),
-);
+  fs.writeFileSync(
+    path.join(OUTPUT_PATH, 'glossaryTerms.json'),
+    JSON.stringify(glossaryData, null, 2),
+  );
+} catch (err) {
+  console.error(`${red('ERROR!')} During snippet data extraction: ${err}`);
+  process.exit(1);
+}
 
 // Display messages and time
 console.log(`${green('SUCCESS!')} JSON data files generated!`);
