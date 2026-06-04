@@ -23,9 +23,9 @@ const httpPut = (url, data, callback, err = console.error) => {
 ```
 
 ```js
-const password = "fooBaz";
-const data = JSON.stringify(password);
+const updatedUser = { name: "John Doe", email: "john@example.com" };
+const data = JSON.stringify(updatedUser);
 httpPut('https://website.com/users/123', data, request => {
   console.log(request.responseText);
-}); // 'Updates a user's password in database'
+}); // 'Updates a user in the database'
 ```

@@ -5,6 +5,8 @@ tags: utility,url,browser,intermediate
 
 Makes a `GET` request to the passed URL.
 
+**⚠️ WARNING:** Always use HTTPS URLs to prevent man-in-the-middle attacks. Never pass unsanitized user input as the URL without validation.
+
 Use [`XMLHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) web api to make a `get` request to the given `url`.
 Handle the `onload` event, by calling the given `callback` the `responseText`.
 Handle the `onerror` event, by running the provided `err` function.
